@@ -25,7 +25,16 @@
     lib.mkMerge [
 
       # we'll enable niri either way
-      { programs.niri.enable = config.useNiri; }
+      {
+        programs.niri.enable = config.useNiri;
+
+        # if we're using noctalia, we should have niri launch it, but if we aren't, we can just launch waybar instead
+        home-manager.users.logan.xdg.configFile."niri/config.kdl".text =
+          builtins.readFile ./niri.kdl
+          + "\n"
+          + ''spawn-at-startup "${if config.useNoctalia then "noctalia" else "waybar"}"''
+          + "\n";
+      }
 
       # if We're using Dux, enable it here
 
@@ -39,7 +48,12 @@
         };
       })
 
-      (lib.mkIf (!config.useDux) {
+      (lib.mkIf config.useNoctalia {
+        home-manager.users.logan.programs.noctalia.enable = true;
+
+      })
+
+      (lib.mkIf config.useCustomDesktop {
 
         environment.systemPackages = [
           pkgs.awww

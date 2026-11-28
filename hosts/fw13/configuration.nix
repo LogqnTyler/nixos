@@ -16,6 +16,8 @@
   # Theme Settings
   useNiri = true;
   useDux = false;
+  useNoctalia = false;
+  useCustomDesktop = true;
 
   niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/GIFs/Zephyr_waneella.gif";
   # niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/GIFs/Abyss_waneella.gif";

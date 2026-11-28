@@ -17,8 +17,12 @@
     inputs.home-manager.nixosModules.default
   ];
 
-  options.useNiri = lib.mkEnableOption "Enable Niri";
-  options.useDux = lib.mkEnableOption "Enable DUX";
+  options = {
+    useNiri = lib.mkEnableOption "Enable Niri";
+    useDux = lib.mkEnableOption "Enable DUX";
+    useNoctalia = lib.mkEnableOption "Enable Noctalia";
+    useCustomDesktop = lib.mkEnableOption "Enable my own custom desktop";
+  };
 
   config = {
 
