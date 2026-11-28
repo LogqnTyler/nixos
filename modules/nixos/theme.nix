@@ -37,4 +37,9 @@ in
       fi
     '')
   ];
+
+  stylix.targets.waybar = {
+    font = "sansSerif";
+    enableLeftBackColors = true;
+  };
 }

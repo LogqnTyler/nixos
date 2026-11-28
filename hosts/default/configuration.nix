@@ -92,8 +92,10 @@
     hardware.bluetooth.enable = true;
 
     # enable connection to iphone with usb (For hotspot)
-
-    services.usbmuxd.enable = true;
+    services.usbmuxd = {
+      enable = true;
+    };
+    systemd.services.usbmuxd.serviceConfig.TimeoutStopSec = 5;
 
     # Enable sound with pipewire.
     services.pulseaudio.enable = false;
