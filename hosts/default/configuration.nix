@@ -129,7 +129,6 @@
         brave
         uv
         docker
-        tmux
         #  thunderbird
       ];
     };

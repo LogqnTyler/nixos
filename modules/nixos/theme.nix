@@ -10,9 +10,14 @@ in
 {
   stylix = {
     enable = true;
-    image = ../../wallpapers/wall.png; # relative to this file; must be git-tracked
+    image = ../../.Wallpapers/Dim_waneella.gif; # relative to this file; must be git-tracked
     polarity = "dark";
     # fonts, cursor, opacity, targets.*, etc.
+    fonts.monospace = {
+      package = pkgs.nerd-fonts.jetbrains-mono;
+      name = "JetBrainsMono Nerd Font Mono";
+    };
+
   };
 
   programs.dconf.enable = true;
@@ -21,10 +26,19 @@ in
     dconf.settings."org/gnome/desktop/interface".color-scheme = lib.mkDefault "prefer-dark";
     xdg.dataFile."theme-mode".text = "dark";
 
-    specialisation.light.configuration = {
+    specialisation.light.configuration = { config, ... }: {
       stylix.polarity = lib.mkForce "light";
+      stylix.base16Scheme = lib.mkForce config.stylix.generated.palette;
       dconf.settings."org/gnome/desktop/interface".color-scheme = lib.mkForce "prefer-light";
       xdg.dataFile."theme-mode".text = lib.mkForce "light";
+    };
+
+    stylix.targets = {
+      waybar = {
+        font = "monospace";
+        enableLeftBackColors = true;
+      };
+      kde.enable = false;
     };
   };
 
@@ -38,8 +52,4 @@ in
     '')
   ];
 
-  stylix.targets.waybar = {
-    font = "sansSerif";
-    enableLeftBackColors = true;
-  };
 }

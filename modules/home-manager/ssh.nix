@@ -13,6 +13,12 @@
         RemoteCommand = "cd ~/LoganData && exec $SHELL -l";
       };
 
+      shaihulud = {
+        HostName = "shaihulud";
+        User = "logan";
+        LocalForward = [ "127.0.0.1:2718 127.0.0.1:2718" ];
+      };
+
       portal = {
         HostName = "portal.cs.virginia.edu";
         User = "zup7mn";

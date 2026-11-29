@@ -10,6 +10,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos/niri.nix
+    ../../modules/nixos/theme.nix
 
   ];
 
@@ -19,7 +20,8 @@
   useNoctalia = false;
   useCustomDesktop = true;
 
-  niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/GIFs/Zephyr_waneella.gif";
+  niri.wallpaper = "../../.Wallpapers/Dim_waneella.gif";
+  # niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/GIFs/Zephyr_waneella.gif";
   # niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/GIFs/Abyss_waneella.gif";
   # niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/Wallpaper packs/waneella motionless wallpaper pack jun'19/Satellite_Six_Pt3_5200x2600.png";
   # /Pictures/WallPapers/waneella/GIFs/Abyss_waneella.gif, Pictures/WallPapers/waneella/GIFs/Zephyr_waneella.gif

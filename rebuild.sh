@@ -1,1 +1,1 @@
-sudo nixos-rebuild switch --flake .#fw13
+sudo nixos-rebuild switch --flake 'path:/home/logan/nixos#fw13'

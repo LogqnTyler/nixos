@@ -31,9 +31,8 @@
         # if we're using noctalia, we should have niri launch it, but if we aren't, we can just launch waybar instead
         home-manager.users.logan.xdg.configFile."niri/config.kdl".text =
           builtins.readFile ./niri.kdl
-          + "\n"
-          + ''spawn-at-startup "${if config.useNoctalia then "noctalia" else "waybar"}"''
-          + "\n";
+
+          + "${if config.useNoctalia then "\n spawn-at-startup noctalia \n" else " \n"}";
       }
 
       # if We're using Dux, enable it here
