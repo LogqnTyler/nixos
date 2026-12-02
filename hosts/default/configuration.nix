@@ -135,18 +135,18 @@
 
     programs.nix-ld.enable = true;
 
+    nix.gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
+    };
+
     home-manager = {
       useGlobalPkgs = true;
       extraSpecialArgs = { inherit inputs; };
       users = {
         "logan" = import ./home.nix;
       };
-    };
-
-    nix.gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 30d";
     };
 
     # Allow unfree packages

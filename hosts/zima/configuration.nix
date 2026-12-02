@@ -37,6 +37,13 @@
       "wheel"
     ];
 
+    home-manager = {
+      useGlobalPkgs = true;
+      extraSpecialArgs = { inherit inputs; };
+      users = {
+        "logan" = import ./home.nix;
+      };
+    };
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEAZRR96QchXZ2DlaUgwHfcmQ7+sXTZwA5SF6mUhkGlH logan@zimaboard"
     ];

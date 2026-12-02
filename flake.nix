@@ -76,10 +76,10 @@
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
+            inputs.home-manager.nixosModules.default
             inputs.disko.nixosModules.default
             ./hosts/zima/configuration.nix
             ./hosts/zima/disko.nix
-
           ];
         };
 
