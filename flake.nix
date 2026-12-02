@@ -76,6 +76,7 @@
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
+            sops-nix.nixosModules.sops
             inputs.home-manager.nixosModules.default
             inputs.disko.nixosModules.default
             ./hosts/zima/configuration.nix
