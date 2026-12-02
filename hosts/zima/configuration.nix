@@ -72,6 +72,8 @@
 
     gh
 
+    docker
+
     ghostty.terminfo
   ];
 
