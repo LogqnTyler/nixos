@@ -60,6 +60,8 @@
     tmux
     inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
 
+    gh
+
     ghostty.terminfo
   ];
 
