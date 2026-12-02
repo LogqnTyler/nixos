@@ -11,7 +11,6 @@
     ./hardware-configuration.nix
     ../../modules/nixos/niri.nix
     ../../modules/nixos/theme.nix
-
   ];
 
   # Theme Settings
