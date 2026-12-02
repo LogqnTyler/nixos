@@ -161,6 +161,7 @@
       unzip
       zoxide
 
+      ghostty.terminfo
       #  wget
     ];
 
