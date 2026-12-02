@@ -16,7 +16,6 @@
       shaihulud = {
         HostName = "shaihulud";
         User = "logan";
-        LocalForward = [ "127.0.0.1:2718 127.0.0.1:2718" ];
       };
 
       portal = {

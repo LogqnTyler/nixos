@@ -27,6 +27,7 @@
       # we'll enable niri either way
       {
         programs.niri.enable = config.useNiri;
+        environment.systemPackages = [ pkgs.playerctl ]; # Playback controls in niri.kdl
 
         # if we're using noctalia, we should have niri launch it, but if we aren't, we can just launch waybar instead
         home-manager.users.logan.xdg.configFile."niri/config.kdl".text =

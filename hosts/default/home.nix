@@ -52,11 +52,25 @@
       path = "${config.home.homeDirectory}/agents/secrets/gcp-shared-networks-reader.json";
     };
 
-    
-
   };
 
-  programs.ssh.enable = true;
+  programs = {
+    ssh.enable = true;
+
+    fuzzel.enable = true;
+
+    readline = {
+      enable = true;
+
+      variables = {
+        completion-ignore-case = "on";
+      };
+    };
+
+    starship.enable = true;
+    sioyek.enable = true;
+
+  };
 
   # The home.packages option allows you to install Nix packages into your
   # environment.
@@ -67,19 +81,13 @@
     signal-desktop
     jetbrains.idea
     gh
-    starship
     statix
     keepassxc
-    jetbrains.pycharm
 
     google-cloud-sdk
 
     age
     sops
-
-    fuzzel
-
-    sioyek # pdf reader
 
     (whatsapp-electron.overrideAttrs (old: {
       postPatch = (old.postPatch or "") + ''
@@ -122,14 +130,16 @@
     enable = true;
 
     shellAliases = {
-      g = "git";
+      g = "lazygit";
       gcm = "git commit -m";
       gcam = "git commit -a -m";
       gcad = "git commit -a --amend";
       ".." = "cd ..";
       "..." = "cd ../..";
     };
-    initExtra = ''
+
+    # Makes zoxide come after starship
+    initExtra = lib.mkOrder 2000 ''
         eval "$(zoxide init bash)"
       alias cd="zd"
 
@@ -149,14 +159,6 @@
         fi
       }
     '';
-  };
-
-  programs.readline = {
-    enable = true;
-
-    variables = {
-      completion-ignore-case = "on";
-    };
   };
 
   # Home Manager can also manage your environment variables through

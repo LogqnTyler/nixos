@@ -17,6 +17,18 @@
           tooltip-format = "<tt>{calendar}</tt>";
           # timezone = "America/New_York";     # optional; defaults to system tz
         };
+
+        modules-right = [
+          "bluetooth"
+          "pulseaudio"
+          "network"
+          "power-profiles-daemon"
+          "battery"
+        ];
+
+        modules-left = [
+          "niri/workspaces"
+        ];
       };
     };
   };

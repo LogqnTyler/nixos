@@ -10,7 +10,7 @@ in
 {
   stylix = {
     enable = true;
-    image = ../../.Wallpapers/Dim_waneella.gif; # relative to this file; must be git-tracked
+    image = config.niri.wallpaper; # relative to this file; must be git-tracked
     polarity = "dark";
     # fonts, cursor, opacity, targets.*, etc.
     fonts.monospace = {

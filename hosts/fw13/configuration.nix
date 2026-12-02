@@ -20,7 +20,7 @@
   useNoctalia = false;
   useCustomDesktop = true;
 
-  niri.wallpaper = "../../.Wallpapers/Dim_waneella.gif";
+  niri.wallpaper = "${../../.Wallpapers/Dim_waneella.gif}";
   # niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/GIFs/Zephyr_waneella.gif";
   # niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/GIFs/Abyss_waneella.gif";
   # niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/Wallpaper packs/waneella motionless wallpaper pack jun'19/Satellite_Six_Pt3_5200x2600.png";
@@ -36,6 +36,9 @@
   ## Fingerprinting
   services.fprintd.enable = true; # setup fingerprinting
   users.users.logan.extraGroups = [ "input" ];
+
+  home-manager.users.logan.programs.swaylock.enable = true;
+  security.pam.services.swaylock = { };
 
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
@@ -69,11 +72,15 @@
     HibernateOnACPower = false;
   };
 
+  services.logind.settings.Login.HandleLidSwitchDocked = "suspend";
+
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD"; # Prefer the modern iHD backend
     # VDPAU_DRIVER = "va_gl";      # Only if using libvdpau-va-gl
   };
 
-  environment.systemPackages = [ pkgs.nautilus ];
+  environment.systemPackages = [
+    pkgs.nautilus
+  ];
 
 }
