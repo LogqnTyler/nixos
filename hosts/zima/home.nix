@@ -2,11 +2,13 @@
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }:
 
 {
   imports = [
+    inputs.sops-nix.homeManagerModules.sops
     ../../modules/home-manager/agents.nix
     ../../modules/home-manager/github.nix
     ../../modules/home-manager/tmux.nix
