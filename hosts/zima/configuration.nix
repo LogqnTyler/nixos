@@ -59,6 +59,8 @@
     git
     tmux
     inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+    ghostty.terminfo
   ];
 
   time.timeZone = "America/New_York";
