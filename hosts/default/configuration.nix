@@ -130,6 +130,7 @@
         uv
         docker
         #  thunderbird
+        remmina # for remoting into my macos vm
       ];
     };
 
@@ -162,6 +163,10 @@
       zoxide
 
       ghostty.terminfo
+      bluez
+
+      (wineWow64Packages.unstable.override { embedInstallers = true; })
+      winetricks
       #  wget
     ];
 

@@ -36,6 +36,7 @@
   services.fprintd.enable = true; # setup fingerprinting
   users.users.logan.extraGroups = [ "input" ];
 
+  home-manager.users.logan.imports = [ ./home.nix ];
   home-manager.users.logan.programs.swaylock.enable = true;
   security.pam.services.swaylock = { };
 

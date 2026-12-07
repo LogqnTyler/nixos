@@ -1,4 +1,10 @@
-{ osConfig, lib, ... }:
+{
+  osConfig,
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 {
   config = lib.mkIf osConfig.useCustomDesktop {
     programs.waybar = {
@@ -29,6 +35,33 @@
         modules-left = [
           "niri/workspaces"
         ];
+
+        bluetooth = {
+          format = "";
+          format-disabled = "󰂲";
+          format-off = "󰂲";
+          format-connected = " {device_alias}";
+          format-connected-battery = " {device_alias} {device_battery_percentage}%";
+          tooltip-format = "{controller_alias}";
+          tooltip-format-connected = "{device_enumerate}";
+          tooltip-format-enumerate-connected = "{device_alias}";
+          on-click = "overskride";
+        };
+
+        pulseaudio = {
+          format = "{icon} {volume}%";
+          format-muted = "󰝟";
+
+          format-icons.default = [
+            ""
+            ""
+            ""
+          ];
+
+          on-click = "${pkgs.ghostty}/bin/ghostty -e ${pkgs.wiremix}/bin/wiremix";
+
+          scroll-step = 5;
+        };
       };
     };
   };

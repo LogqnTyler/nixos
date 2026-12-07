@@ -89,6 +89,8 @@
     age
     sops
 
+    vlc
+
     (whatsapp-electron.overrideAttrs (old: {
       postPatch = (old.postPatch or "") + ''
         substituteInPlace src/main.js --replace-fail \
