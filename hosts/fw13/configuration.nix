@@ -18,8 +18,9 @@
   useDux = false;
   useNoctalia = false;
   useCustomDesktop = true;
+  security.soteria.enable = true; # Graphical polkit prompts in niri.
 
-  niri.wallpaper = "../../.Wallpapers/Evening_forecast_waneella.gif";
+  niri.wallpaper = "${../../.Wallpapers/Evening_forecast_waneella.gif}";
 
   # niri.wallpaper = "${../../.Wallpapers/Dim_waneella.gif}";
   # niri.wallpaper = "${config.users.users.logan.home}/Pictures/WallPapers/waneella/GIFs/Zephyr_waneella.gif";
@@ -83,6 +84,7 @@
 
   environment.systemPackages = [
     pkgs.nautilus
+    pkgs.xwayland-satellite
   ];
 
 }

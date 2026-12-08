@@ -168,7 +168,11 @@
       (wineWow64Packages.unstable.override { embedInstallers = true; })
       winetricks
       #  wget
+      #
+      gparted
     ];
+
+    security.polkit.enable = true;
 
     programs.direnv.enable = true;
 
