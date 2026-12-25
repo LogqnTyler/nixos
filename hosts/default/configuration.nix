@@ -128,7 +128,6 @@
       packages = with pkgs; [
         brave
         uv
-        docker
         #  thunderbird
         remmina # for remoting into my macos vm
       ];
@@ -138,8 +137,8 @@
 
     nix.gc = {
       automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 30d";
+      dates = "daily";
+      options = "--delete-older-than 14d";
     };
 
     home-manager = {
@@ -147,6 +146,20 @@
       extraSpecialArgs = { inherit inputs; };
       users = {
         "logan" = import ./home.nix;
+      };
+    };
+
+    # setup docker in rootless mode
+    virtualisation.docker = {
+      enable = false;
+
+      rootless = {
+        enable = true;
+        setSocketVariable = true;
+        # Optionally customize rootless Docker daemon settings
+        daemon.settings = {
+          data-root = "~/.local/docker";
+        };
       };
     };
 
@@ -170,6 +183,8 @@
       #  wget
       #
       gparted
+
+      imgcat
     ];
 
     security.polkit.enable = true;

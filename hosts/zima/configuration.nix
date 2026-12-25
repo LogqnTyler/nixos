@@ -72,8 +72,6 @@
 
     gh
 
-    docker
-
     ghostty.terminfo
   ];
 

@@ -75,16 +75,17 @@
     HibernateOnACPower = false;
   };
 
-  services.logind.settings.Login.HandleLidSwitchDocked = "suspend";
+  services.logind.settings.Login.HandleLidSwitchDocked = "ignore";
 
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD"; # Prefer the modern iHD backend
     # VDPAU_DRIVER = "va_gl";      # Only if using libvdpau-va-gl
   };
 
-  environment.systemPackages = [
-    pkgs.nautilus
-    pkgs.xwayland-satellite
+  environment.systemPackages = with pkgs; [
+    nautilus
+    xwayland-satellite
+    spotify
   ];
 
 }
