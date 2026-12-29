@@ -5,6 +5,8 @@
   programs.ssh = {
     enable = true;
 
+    matchBlocks."*".setEnv.TERM = "xterm-256color";
+
     settings = {
       thebeast = {
         HostName = "100.78.220.41";

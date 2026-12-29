@@ -24,12 +24,12 @@
 
     };
 
-    ssh.settings= {
+    ssh.settings = {
       "github.com" = {
-      user = "git";
-      identityFile = config.sops.secrets.github_ssh_key.path;
-      identitiesOnly = true;
-    };
+        user = "git";
+        identityFile = config.sops.secrets.github_ssh_key.path;
+        identitiesOnly = true;
+      };
 
       "github-tpv" = {
         hostname = "github.com";

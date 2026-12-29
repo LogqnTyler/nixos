@@ -137,9 +137,11 @@
 
     nix.gc = {
       automatic = true;
-      dates = "daily";
+      dates = "weekly";
       options = "--delete-older-than 14d";
     };
+    # set keep derevations to true so that we keep thinkgs like ghc docks between cleanups
+    nix.settings.keep-outputs = true;
 
     home-manager = {
       useGlobalPkgs = true;
@@ -185,6 +187,9 @@
       gparted
 
       imgcat
+
+      bluebubbles
+
     ];
 
     security.polkit.enable = true;

@@ -9,9 +9,12 @@
 
   imports = [
     ./hardware-configuration.nix
+    ../../modules/nixos/audio-management.nix
     ../../modules/nixos/niri.nix
     ../../modules/nixos/theme.nix
   ];
+
+  audioManagement.enable = true;
 
   # Theme Settings
   useNiri = true;
@@ -86,6 +89,7 @@
     nautilus
     xwayland-satellite
     spotify
+    gimp
   ];
 
 }
