@@ -1,5 +1,12 @@
-{ config, pkgs, ... }:
 {
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
+  #prevents rclone from restarting every 30s when shai is unreachable
+  systemd.user.services."rclone-mount:.home.logan@shaihulud".Service.Restart = lib.mkForce "no";
   programs.rclone = {
     enable = true;
     remotes = {

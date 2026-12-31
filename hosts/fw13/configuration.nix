@@ -73,6 +73,20 @@
     }
   ];
 
+  # mount my windows files system if it exists
+  fileSystems."/mnt/windows" = {
+    device = "/dev/disk/by-uuid/3CA24689A246481A";
+    fsType = "ntfs3";
+    options = [
+      "nofail"
+      "x-systemd.automount"
+      "x-systemd.device-timeout=3s"
+      "uid=1000"
+      "gid=100"
+      "umask=022"
+    ];
+  };
+
   systemd.sleep.settings.Sleep = {
     HibernateDelaySec = "5min";
     HibernateOnACPower = false;

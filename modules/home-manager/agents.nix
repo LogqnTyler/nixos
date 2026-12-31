@@ -22,4 +22,8 @@
     pkgs.nono
   ];
 
+  home.shellAliases = {
+    noc = "nono run -p opencode-local --allow-cwd -- opencode";
+  };
+
 }
